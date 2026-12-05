@@ -6,13 +6,19 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>استوديو القصص – غلوج يوسف</title>
+    <meta name="description" content="حوّل القصص الدينية والمدرسية إلى مشاهد وحوار وخط زمني من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف." />
+    <meta property="og:title" content="استوديو القصص – غلوج يوسف" />
+    <meta property="og:description" content="حوّل القصص الدينية والمدرسية إلى مشاهد وحوار وخط زمني من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_DZ" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "استوديو القصص – غلوج يوسف", "description": "حوّل القصص الدينية والمدرسية إلى مشاهد وحوار وخط زمني من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف.", "inLanguage": "ar", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "الأستاذ غلوج يوسف"}}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <style>
       :root{
         --bg:#f3f4f1; --surface:#ffffff; --surface2:#eceee9; --ink:#1c2420; --muted:#5d6a62;
-        --line:#dde2dc; --brand:#166534; --brand-dark:#14532d; --gold:#a97b12; --gold-soft:#f3e9cd;
+        --line:#dde2dc; --brand:#166534; --brand-dark:#14532d; --gold:#7a5c00; --gold-soft:#f3e9cd;
         --danger:#b3261e; --ok:#166534;
         --shadow:0 10px 30px rgba(20,40,28,.10);
       }
@@ -517,6 +523,17 @@
         .topbar{ gap:7px; }
         .user-chip{ padding:4px 11px 4px 5px; font-size:.88rem; }
       }
+    
+/* ===== مجموعة A: انتقالات وعناصر واجهة أصلية + حماية الهاتف ===== */
+body{overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#kbAnswer{white-space:pre-wrap}
+#imgEditCanvas{max-width:100%}
     </style>
   </head>
   <body>
@@ -827,6 +844,7 @@
               فيعرضها لك ملف MP4 حقيقياً بجودة 1080×1920 مع دمج الصوت داخل الملف.
               <div class="add-row" style="margin-top:9px">
                 <button class="btn gold" type="button" id="promptJumpBtn">برومبت → فيديو: الصق كلامك فقط</button>
+                <button class="btn" type="button" id="kbJumpBtn">دفتر المعرفة</button>
               </div>
             </div>
           </div>
@@ -999,7 +1017,7 @@
         <div class="sec-head">
           <span class="sec-num">٣</span>
           <div>
-            <h2>برومبت → فيديو: الصق كلامك فقط</h2>
+            <h2>برومبت إلى فيديو: الصق كلامك فقط</h2>
             <p>اكتب الفكرة، أو ارفع برومبتاً جاهزاً أو ملفات نصية أو صوراً — فيتولّد البرومبت والمشاهد جاهزة للتحرير والتصدير.</p>
           </div>
         </div>
@@ -1265,6 +1283,59 @@
         </div>
       </section>
 
+        <!-- ============ ١١) دفتر المعرفة ============ -->
+        <section class="card" id="kbSection">
+          <div class="sec-head">
+            <span class="sec-num">١١</span>
+            <div>
+              <h2>دفتر المعرفة</h2>
+              <p>اسأل مصادرك أنت: أضف نصوصًا أو ملفات أو روابط، فيجيبك Gemini من مصادرك فقط مع ذكر المصدر، ويلخّصها لك، ويقرأ الجواب صوتيًا. يعمل بمفتاح Gemini المحفوظ على جهازك (النماذج النصية المجانية) — لا مفتاح جديد ولا خدمة خارجية.</p>
+            </div>
+          </div>
+          <div class="note"><b>مصادرك محفوظة على هذا الجهاز فقط.</b> الإجابة مؤسسة على مصادرك وحدها؛ وإن لم تكن الإجابة فيها يقول لك ذلك صراحة بدل التخمين.</div>
+          <h3 style="margin-top:14px">١) المصادر</h3>
+          <div class="field">
+            <label for="kbSrcTitle">عنوان المصدر (اختياري)</label>
+            <input type="text" id="kbSrcTitle" placeholder="مثال: درس الكسور — السنة الثالثة" />
+          </div>
+          <div class="field">
+            <label for="kbSrcText">الصق نص المصدر هنا</label>
+            <textarea id="kbSrcText" rows="4" placeholder="الصق نص الدرس أو المقال أو الحديث مع مصدره…"></textarea>
+          </div>
+          <div class="add-row">
+            <button class="btn primary" type="button" id="kbAddSrcBtn">أضف هذا النص كمصدر</button>
+            <label class="btn" for="kbSrcFile" style="cursor:pointer">رفع ملفات نصية (.txt / .md / .csv)</label>
+            <input type="file" id="kbSrcFile" accept=".txt,.md,.csv,.srt" multiple hidden />
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label for="kbSrcUrl">أو رابط صفحة لجلب نصها</label>
+            <input type="url" id="kbSrcUrl" dir="ltr" style="text-align:left" placeholder="https://…" />
+          </div>
+          <div class="add-row">
+            <button class="btn" type="button" id="kbFetchUrlBtn">جلب نص الرابط كمصدر</button>
+            <span class="status" id="kbSrcStatus"></span>
+          </div>
+          <p class="hint">قد تمنع بعض المواقع الجلب المباشر من المتصفح؛ عندها انسخ النص من الصفحة والصقه في الخانة أعلاه.</p>
+          <div id="kbSrcList" style="margin-top:10px"></div>
+          <h3 style="margin-top:16px">٢) اسأل مصادرك</h3>
+          <div class="field">
+            <label for="kbQuestion">سؤالك</label>
+            <input type="text" id="kbQuestion" placeholder="مثال: ما تعريف الكسر؟" />
+          </div>
+          <div class="add-row">
+            <button class="btn primary" type="button" id="kbAskBtn">اسأل من المصادر</button>
+            <button class="btn" type="button" id="kbSummaryBtn">لخّص المصادر</button>
+            <span class="status" id="kbStatus"></span>
+          </div>
+          <div id="kbAnswer" class="note" style="margin-top:12px;white-space:pre-wrap" hidden></div>
+          <div class="add-row" style="margin-top:10px">
+            <button class="btn" type="button" id="kbReadBtn">اقرأ الجواب صوتيًا</button>
+            <button class="btn" type="button" id="kbStopReadBtn">إيقاف القراءة</button>
+          </div>
+          <p class="hint">القراءة الصوتية بصوت جهازك (إن توفر صوت عربي) وتعمل دون إنترنت بعد وصول الجواب. الأسئلة والأجوبة والملخصات مجانية ضمن الطبقة المجانية لمفتاح Gemini النصي على جهازك.</p>
+          
+          <div class="note" style="margin-top:14px"><b>توليد الصور وتحريرها؟</b> موجودان في «استوديو الفيديو»: <a href="https://terreyoucef-hue.github.io/studio-video-ghloudj-youssef/#imgSection" target="_blank" rel="noopener">فتح «استوديو الصور» في استوديو الفيديو</a> — توليد مدفوع عبر Gemini (يلزم فوترة Google) + محرر صور مجاني دون إنترنت.</div>
+        </section>
       <footer class="credit">
         إعداد وتصميم: <b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي<br />
         مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة<br />
@@ -7064,6 +7135,246 @@ function storySyncLoop(){
     timelinePlayheadLoop();
     storySyncLoop();
   } catch(e){ if (window.console) console.error("story studio init", e); }
+})();
+</script>
+
+<script>
+/* ================= دفتر المعرفة (مدمج — مجموعة A) =================
+   يعمل بمفتاح Gemini المحفوظ أصلاً على الجهاز (حقل gemKey) ونفس نمط
+   الاستدعاء في الملف: ترويسة X-Goog-Api-Key فقط + نماذج نصية مجانية
+   + مهلة 30 ثانية. لا مفتاح جديد ولا خدمة خارجية. المفتاح لا يُحفظ
+   هنا ولا يدخل أي نسخة احتياطية؛ المصادر وحدها تُحفظ محلياً. */
+(function(){
+"use strict";
+function kb$(id){ return document.getElementById(id); }
+function kbEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var KB_LS = "gvs_kb_qisas_v1";
+var KB_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"];
+function kbGetKey(){
+  var el = kb$("gemKey");
+  var k = el ? el.value.trim() : "";
+  if (!k) { try { k = localStorage.getItem("gvs_gem_key") || ""; } catch(e){} }
+  return k;
+}
+function kbSetStatus(el, msg, kind){
+  if (!el) return;
+  el.textContent = msg || "";
+  el.className = "status" + (kind === "ok" ? " ok" : kind === "err" ? " err" : "");
+}
+/* استدعاء نصي عام عبر Gemini — نفس نمط الملف الأصلي */
+function kbGeminiText(prompt){
+  var key = kbGetKey();
+  if (!key) return Promise.reject(new Error("NO_KEY"));
+  function tryModel(mi){
+    if (mi >= KB_MODELS.length) return Promise.reject(new Error("ALL_MODELS_FAILED"));
+    var ctrl = new AbortController();
+    var to = setTimeout(function(){ ctrl.abort(); }, 30000);
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + KB_MODELS[mi] + ":generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } }),
+      signal: ctrl.signal
+    }).then(function(r){
+      clearTimeout(to);
+      if (r.status === 401 || r.status === 403) throw new Error("KEY_REJECTED");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(d){
+      var txt = d && d.candidates && d.candidates[0] && d.candidates[0].content &&
+        d.candidates[0].content.parts && d.candidates[0].content.parts[0] &&
+        d.candidates[0].content.parts[0].text;
+      if (!txt) throw new Error("EMPTY");
+      return txt;
+    }).catch(function(err){
+      clearTimeout(to);
+      if (err && (err.message === "KEY_REJECTED" || err.message === "NO_KEY")) throw err;
+      return tryModel(mi + 1);
+    });
+  }
+  return tryModel(0);
+}
+/* ---------- المصادر ---------- */
+function kbLoadSources(){
+  try { return JSON.parse(localStorage.getItem(KB_LS) || "[]"); } catch(e){ return []; }
+}
+function kbSaveSources(list){
+  try { localStorage.setItem(KB_LS, JSON.stringify(list)); } catch(e){}
+}
+function kbRenderSources(){
+  var box = kb$("kbSrcList"); if (!box) return;
+  var list = kbLoadSources();
+  if (!list.length) { box.innerHTML = '<p class="hint">لا مصادر بعد — أضف مصدرًا واحدًا على الأقل.</p>'; return; }
+  var html = "";
+  list.forEach(function(s, i){
+    html += '<div class="note" style="margin-bottom:8px"><b>مصدر ' + (i+1) + ' — ' + kbEsc(s.t || ("مصدر " + (i+1))) + '</b> ' +
+      '<span class="hint">(' + (s.x || "").length + ' حرفًا)</span> ' +
+      '<button class="btn" type="button" data-kbdel="' + i + '">حذف</button><br />' +
+      '<span class="hint">' + kbEsc((s.x || "").slice(0, 160)) + ((s.x || "").length > 160 ? "…" : "") + '</span></div>';
+  });
+  box.innerHTML = html;
+  var btns = box.querySelectorAll("[data-kbdel]");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      var idx = parseInt(this.getAttribute("data-kbdel"), 10);
+      var l = kbLoadSources(); l.splice(idx, 1); kbSaveSources(l); kbRenderSources();
+    });
+  }
+}
+function kbAddSource(title, text, statusEl){
+  text = (text || "").trim();
+  if (!text) { kbSetStatus(statusEl, "النص فارغ — الصق نصًا أولاً.", "err"); return false; }
+  if (text.length > 60000) text = text.slice(0, 60000);
+  var list = kbLoadSources();
+  list.push({ t: (title || "").trim() || ("مصدر " + (list.length + 1)), x: text });
+  kbSaveSources(list); kbRenderSources();
+  kbSetStatus(statusEl, "أُضيف المصدر (" + text.length + " حرفًا). مجموع المصادر: " + list.length + ".", "ok");
+  return true;
+}
+function kbSourcesContext(maxChars){
+  var list = kbLoadSources();
+  var parts = [];
+  var total = 0;
+  for (var i = 0; i < list.length; i++){
+    var chunk = "[مصدر " + (i+1) + " — " + (list[i].t || "") + "]\n" + (list[i].x || "");
+    if (total + chunk.length > maxChars) chunk = chunk.slice(0, Math.max(0, maxChars - total));
+    parts.push(chunk);
+    total += chunk.length;
+    if (total >= maxChars) break;
+  }
+  return { text: parts.join("\n\n"), count: list.length, truncated: total >= maxChars };
+}
+function kbNeedSourcesAndKey(st){
+  if (!kbLoadSources().length) { kbSetStatus(st, "أضف مصدرًا واحدًا على الأقل أولاً.", "err"); return false; }
+  if (!kbGetKey()) { kbSetStatus(st, "أدخل مفتاح Gemini في قسم الإعدادات أولاً ثم احفظه على الجهاز.", "err"); return false; }
+  return true;
+}
+function kbShowAnswer(text){
+  var box = kb$("kbAnswer"); if (!box) return;
+  box.hidden = false;
+  box.textContent = text;
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function kbErrMsg(err){
+  if (err && err.message === "NO_KEY") return "أدخل مفتاح Gemini في قسم الإعدادات أولاً ثم احفظه على الجهاز.";
+  if (err && err.message === "KEY_REJECTED") return "رفض Google المفتاح (غير صالح أو بلا صلاحية) — تحقق منه في قسم الإعدادات.";
+  if (err && err.name === "AbortError") return "انتهت المهلة (30 ثانية) — تحقق من الاتصال ثم أعد المحاولة.";
+  return "تعذّر الاتصال بـ Gemini — تحقق من المفتاح والإنترنت ثم أعد المحاولة.";
+}
+function kbBind(){
+  if (!kb$("kbSection")) return;
+  kbRenderSources();
+  var addBtn = kb$("kbAddSrcBtn");
+  if (addBtn) addBtn.addEventListener("click", function(){
+    if (kbAddSource(kb$("kbSrcTitle").value, kb$("kbSrcText").value, kb$("kbSrcStatus"))){
+      kb$("kbSrcText").value = ""; kb$("kbSrcTitle").value = "";
+    }
+  });
+  var fileEl = kb$("kbSrcFile");
+  if (fileEl) fileEl.addEventListener("change", function(){
+    var files = fileEl.files || [];
+    if (!files.length) return;
+    var st = kb$("kbSrcStatus");
+    var pending = files.length;
+    for (var i = 0; i < files.length; i++){
+      (function(f){
+        var rd = new FileReader();
+        rd.onload = function(){
+          kbAddSource(f.name, String(rd.result || ""), st);
+          pending--;
+          if (!pending) kbSetStatus(st, "اكتمل رفع الملفات. مجموع المصادر: " + kbLoadSources().length + ".", "ok");
+        };
+        rd.onerror = function(){ pending--; if (!pending) kbSetStatus(st, "تعذّر قراءة أحد الملفات.", "err"); };
+        rd.readAsText(f);
+      })(files[i]);
+    }
+    fileEl.value = "";
+  });
+  var fetchBtn = kb$("kbFetchUrlBtn");
+  if (fetchBtn) fetchBtn.addEventListener("click", function(){
+    var url = (kb$("kbSrcUrl").value || "").trim();
+    var st = kb$("kbSrcStatus");
+    if (!url || !/^https?:\/\//i.test(url)) { kbSetStatus(st, "أدخل رابطًا صحيحًا يبدأ بـ http أو https.", "err"); return; }
+    kbSetStatus(st, "جارٍ جلب نص الرابط…", "");
+    var ctrl = new AbortController();
+    var to = setTimeout(function(){ ctrl.abort(); }, 20000);
+    fetch(url, { signal: ctrl.signal }).then(function(r){
+      clearTimeout(to);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function(txt){
+      var clean = txt;
+      if (/^\s*</.test(txt) || /<html/i.test(txt)) {
+        clean = txt.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
+          .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+          .replace(/\s+/g, " ").trim();
+      }
+      if (clean.length > 20000) clean = clean.slice(0, 20000);
+      if (clean.length < 50) throw new Error("SHORT");
+      kbAddSource(url, clean, st);
+      kb$("kbSrcUrl").value = "";
+    }).catch(function(){
+      clearTimeout(to);
+      kbSetStatus(st, "تعذّر جلب الرابط مباشرة (قد يمنع الموقع ذلك) — انسخ النص من الصفحة والصقه في خانة النص أعلاه.", "err");
+    });
+  });
+  var askBtn = kb$("kbAskBtn");
+  if (askBtn) askBtn.addEventListener("click", function(){
+    var st = kb$("kbStatus");
+    if (!kbNeedSourcesAndKey(st)) return;
+    var q = (kb$("kbQuestion").value || "").trim();
+    if (!q) { kbSetStatus(st, "اكتب سؤالك أولاً.", "err"); return; }
+    kbSetStatus(st, "جارٍ البحث في مصادرك…", "");
+    var ctx = kbSourcesContext(12000);
+    var prompt = "أنت مساعد تعليمي يجيب بالعربية اعتمادًا على المصادر التالية فقط، ولا تستخدم أي معلومة من خارجها.\n\n" +
+      ctx.text + "\n\nالسؤال: " + q + "\n\nتعليمات الإجابة:\n" +
+      "- أجب من المصادر فقط، وبعد كل معلومة اذكر رقم مصدرها بهذا الشكل: [مصدر 1] أو [مصدر 2].\n" +
+      "- إن لم تكن الإجابة موجودة في المصادر فقل صراحة: «لا توجد إجابة في المصادر المضافة» ولا تخمّن.\n" +
+      "- اجعل الإجابة واضحة ومختصرة ومناسبة لتلميذ ابتدائي عند الحاجة.";
+    kbGeminiText(prompt).then(function(txt){
+      kbShowAnswer(txt);
+      kbSetStatus(st, "تمت الإجابة من " + ctx.count + " مصدرًا" + (ctx.truncated ? " (اقتُطع جزء من المصادر لطولها)" : "") + ".", "ok");
+    }).catch(function(err){ kbSetStatus(st, kbErrMsg(err), "err"); });
+  });
+  var sumBtn = kb$("kbSummaryBtn");
+  if (sumBtn) sumBtn.addEventListener("click", function(){
+    var st = kb$("kbStatus");
+    if (!kbNeedSourcesAndKey(st)) return;
+    kbSetStatus(st, "جارٍ تلخيص مصادرك…", "");
+    var ctx = kbSourcesContext(12000);
+    var prompt = "لخّص المصادر التالية بالعربية في نقاط واضحة ومرتبة، دون إضافة أي معلومة من خارجها، واذكر رقم المصدر بعد كل نقطة مهمة بهذا الشكل: [مصدر 1].\n\n" + ctx.text;
+    kbGeminiText(prompt).then(function(txt){
+      kbShowAnswer("ملخص المصادر:\n" + txt);
+      kbSetStatus(st, "تم التلخيص من " + ctx.count + " مصدرًا.", "ok");
+    }).catch(function(err){ kbSetStatus(st, kbErrMsg(err), "err"); });
+  });
+  var readBtn = kb$("kbReadBtn");
+  if (readBtn) readBtn.addEventListener("click", function(){
+    var st = kb$("kbStatus");
+    var box = kb$("kbAnswer");
+    if (!box || box.hidden || !box.textContent.trim()) { kbSetStatus(st, "لا جواب بعد لقراءته — اسأل أولاً أو لخّص المصادر.", "err"); return; }
+    if (!("speechSynthesis" in window)) { kbSetStatus(st, "القراءة الصوتية غير متوفرة في هذا المتصفح.", "err"); return; }
+    try { speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(box.textContent);
+    u.lang = "ar-SA"; u.rate = 1;
+    try {
+      var vs = speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++){ if ((vs[i].lang || "").toLowerCase().indexOf("ar") === 0) { u.voice = vs[i]; break; } }
+    } catch(e){}
+    speechSynthesis.speak(u);
+    kbSetStatus(st, "تُقرأ الإجابة الآن بصوت الجهاز…", "ok");
+  });
+  var stopBtn = kb$("kbStopReadBtn");
+  if (stopBtn) stopBtn.addEventListener("click", function(){
+    try { speechSynthesis.cancel(); } catch(e){}
+    kbSetStatus(kb$("kbStatus"), "أُوقفت القراءة.", "");
+  });
+  var jump = kb$("kbJumpBtn");
+  if (jump) jump.addEventListener("click", function(){
+    var sec = kb$("kbSection"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", kbBind);
+else kbBind();
 })();
 </script>
 
